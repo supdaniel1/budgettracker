@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 34 197 94;
+    --color-secondary: 20 184 166;
+    --color-background: 255 255 255;
+    --color-surface: 249 250 251;
+    --color-text: 15 23 42;
+    --color-text-secondary: 100 116 139;
+    --color-border: 226 232 240;
+    --color-error: 239 68 68;
+    --color-warning: 251 146 60;
+    --color-success: 34 197 94;
+    --color-info: 59 130 246;
+  }
+
+  .dark {
+    --color-primary: 34 197 94;
+    --color-secondary: 20 184 166;
+    --color-background: 15 23 42;
+    --color-surface: 30 41 59;
+    --color-text: 248 250 252;
+    --color-text-secondary: 148 163 184;
+    --color-border: 51 65 85;
+    --color-error: 239 68 68;
+    --color-warning: 251 146 60;
+    --color-success: 34 197 94;
+    --color-info: 59 130 246;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 text-slate-900 dark:text-slate-50;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-slate-200 dark:border-slate-700;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl border border-white/20 dark:border-slate-700/50 shadow-glass;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:shadow-glass-lg hover:border-white/40 dark:hover:border-slate-600/50 transition-all duration-300;
+  }
+
+  /* Glass Button */
+  .glass-button {
+    @apply bg-white/60 dark:bg-slate-700/60 backdrop-blur-md border border-white/30 dark:border-slate-600/30 hover:bg-white/80 dark:hover:bg-slate-700/80 transition-all duration-200;
+  }
+
+  /* Glass Modal */
+  .glass-modal {
+    @apply bg-white/90 dark:bg-slate-800/90 backdrop-blur-2xl border border-white/30 dark:border-slate-700/30 shadow-glass-lg;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-medium shadow-lg shadow-emerald-500/30 transition-all duration-200 active:scale-95;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply px-4 py-2 rounded-xl glass-button font-medium transition-all duration-200 active:scale-95;
+  }
+
+  /* Input Field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl glass-card focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition-all duration-200;
+  }
+
+  /* Metric Card */
+  .metric-card {
+    @apply glass-card-hover rounded-2xl p-6 animate-slide-up;
+  }
+
+  /* Mobile Safe Area */
+  .safe-area-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  }
+
+  .safe-area-top {
+    padding-top: calc(env(safe-area-inset-top) + 1rem);
+  }
+}
+
+@layer utilities {
+  /* Touch Target */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-emerald-500 to-teal-500 bg-clip-text text-transparent;
+  }
+
+  /* Scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Loading Shimmer */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 1000px 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
